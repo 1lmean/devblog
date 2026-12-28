@@ -7,6 +7,7 @@ tags:
   - Next.js
   - Markdown
   - 블로그
+published: false
 ---
 
 이 사이트는 **Next.js 16** App Router와 `content/posts` 폴더의 `.md` 파일로 글을 불러옵니다.
