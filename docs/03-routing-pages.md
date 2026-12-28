@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 
 ## 홈 페이지 (/)
 
-**서버 컴포넌트**. Notion API로 최신 포스트 4개를 가져와서 카드로 보여준다.
+**서버 컴포넌트**. Markdown 파일에서 최신 포스트 4개를 가져와서 카드로 보여준다.
 
 ```typescript
 export default async function Home() {
@@ -73,7 +73,7 @@ export default async function Home() {
 }
 ```
 
-bio.txt를 `fs.readFileSync`로 읽는 이유: 서버 컴포넌트는 Node.js 환경에서 실행되기 때문에 파일 시스템에 직접 접근할 수 있다. Notion에 바이오를 관리하는 것보다 텍스트 파일이 더 단순하다.
+bio.txt를 `fs.readFileSync`로 읽는 이유: 서버 컴포넌트는 Node.js 환경에서 실행되기 때문에 파일 시스템에 직접 접근할 수 있다. 글과 같은 방식으로 저장소에서 관리한다.
 
 **왜 posts를 4개로 제한하나**: 홈은 최신 글을 힐끗 보여주는 공간이다. 전부 보고 싶으면 /posts로 가면 된다. 5개 이상이면 "모든 글 보기" 링크가 나타난다.
 
@@ -93,11 +93,11 @@ export default async function Posts() {
 }
 ```
 
-**왜 Promise.all 쓰나**: 세 Notion API 호출이 서로 의존성이 없다. 순차 실행하면 3배 느려진다. 병렬로 실행해서 가장 느린 하나의 시간만 기다린다.
+**왜 Promise.all 쓰나**: 세 호출이 서로 의존성이 없어서 순서대로 기다릴 필요가 없다.
 
 **PostsFilter는 왜 클라이언트 컴포넌트인가**: 카테고리 클릭, 태그 멀티셀렉, 실시간 필터링이 `useState`를 필요로 한다. 상태가 있으면 `"use client"`다.
 
-**서버/클라이언트 경계**: 데이터 fetch(서버) → props로 전달 → 필터링(클라이언트) 패턴. 클라이언트에서 Notion API를 직접 호출하지 않는다.
+**서버/클라이언트 경계**: 데이터 fetch(서버) → props로 전달 → 필터링(클라이언트) 패턴. 파일은 서버에서만 읽는다.
 
 ---
 
@@ -152,7 +152,7 @@ export async function generateMetadata({ params }) {
 
 구조는 /posts와 같다. 서버 컴포넌트에서 데이터 읽고 클라이언트 필터 컴포넌트에 전달.
 
-차이: Notion API 대신 `src/lib/projects.ts`의 배열에서 데이터를 읽는다. 프로젝트는 자주 바뀌지 않고 개수도 적으니 코드에 하드코딩하는 게 더 관리하기 쉽다.
+차이: Markdown 파일 대신 `src/lib/projects.ts`의 배열에서 데이터를 읽는다. 프로젝트는 자주 바뀌지 않고 개수도 적으니 코드에 하드코딩하는 게 더 관리하기 쉽다.
 
 ---
 
@@ -174,7 +174,7 @@ export async function GET() {
 
 App Router에서 API Route는 `route.ts` 파일에 HTTP 메서드 이름으로 export한다. `page.tsx`는 HTML을 반환하고, `route.ts`는 Response 객체를 반환한다.
 
-**Cache-Control**: RSS는 1시간 캐시, 만료 후에도 최대 24시간은 stale 데이터를 서빙하면서 백그라운드에서 갱신한다. 매 요청마다 Notion API를 치지 않는다.
+**Cache-Control**: RSS는 1시간 캐시, 만료 후에도 최대 24시간은 stale 데이터를 서빙하면서 백그라운드에서 갱신한다. 피드 자체는 빌드 때 만들어진다(`force-static`).
 
 ---
 

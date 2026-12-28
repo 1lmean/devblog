@@ -6,7 +6,7 @@
 
 **선택 이유**: 블로그처럼 콘텐츠 중심 사이트는 SEO가 핵심인데, App Router는 서버 컴포넌트를 기본으로 쓰기 때문에 클라이언트 JS 번들 없이 HTML을 바로 만들어낸다. 즉, 검색 엔진이 JS 실행 없이 콘텐츠를 읽을 수 있다.
 
-`generateStaticParams()`로 포스트 상세 페이지를 빌드 타임에 미리 생성(`SSG`)하기 때문에, Notion API 호출 없이 정적 HTML을 서빙한다. 응답속도가 빠르고 Notion API rate limit도 안 맞는다.
+`generateStaticParams()`로 포스트 상세 페이지를 빌드 타임에 미리 생성(`SSG`)하기 때문에, 요청마다 파일을 읽지 않고 정적 HTML을 서빙한다.
 
 **왜 Pages Router 안 씀**: Pages Router는 `getStaticProps` / `getServerSideProps`로 데이터 페칭을 했는데, App Router는 서버 컴포넌트 안에서 `await`로 바로 fetch하면 된다. 코드가 훨씬 직관적이다.
 
@@ -22,9 +22,9 @@
 
 ## TypeScript
 
-**선택 이유**: Notion API 응답이 복잡하다. `block.type`에 따라 구조가 완전히 달라지기 때문에 타입 없이 쓰면 런타임 에러가 너무 많이 난다.
+**선택 이유**: 글 메타데이터가 목록, 상세, RSS, OG 이미지에서 함께 쓰이기 때문에 타입으로 묶어두면 필드를 바꿀 때 빠뜨리는 곳이 없다.
 
-`PostMeta`, `TocItem`, `Project`, `RichTextItem` 같은 타입을 직접 정의해서 데이터 흐름 전체를 타입으로 추적하고 있다.
+`PostMeta`, `TocItem`, `Project` 같은 타입을 직접 정의해서 데이터 흐름 전체를 타입으로 추적하고 있다.
 
 `tsconfig.json`에 `@/*` path alias를 걸어서 상대경로 지옥(`../../../components/...`)을 없앴다.
 
@@ -50,28 +50,25 @@
 
 ---
 
-## Notion + @notionhq/client + notion-to-md
+## Markdown 파일 + gray-matter
 
-**선택 이유**: 글쓰는 환경이 중요하다. Notion은 블록 에디터라 마크다운 파일을 직접 편집하는 것보다 훨씬 편하다. 이미지 드래그앤드롭, 표, 코드블록, 컬러 텍스트 전부 GUI로 처리된다.
+**선택 이유**: 처음에는 Notion을 CMS로 썼지만, 글을 코드와 같은 저장소에서 관리하려고 Markdown으로 옮겼다. 글의 변경 이력이 커밋으로 남고, 코딩 에이전트가 글을 파일로 바로 읽고 고칠 수 있다. 빌드에 API 키가 필요 없고 Notion 이미지 주소 만료 문제도 없다.
 
-CMS 솔루션(Contentful, Sanity 등)은 별도 어드민을 배워야 하는데 Notion은 이미 익숙하다.
+- `gray-matter`: 파일 상단의 YAML 프론트매터와 본문을 분리한다.
 
-- `@notionhq/client`: Notion 공식 JS SDK. 데이터베이스 쿼리, 블록 읽기에 사용.
-- `notion-to-md`: Notion 블록 구조를 마크다운 문자열로 변환해주는 라이브러리. 직접 블록을 파싱하면 코드가 수백 줄이 되는데, 이걸로 대부분 처리된다.
-
-단, notion-to-md가 **Notion 컬러 어노테이션**을 처리 못해서 커스텀 트랜스포머를 직접 등록했다 (`src/lib/posts.ts`의 `n2m.setCustomTransformer("paragraph", ...)`).
+**단점**: 이미지 드래그앤드롭이나 표 편집 같은 GUI가 없다.
 
 ---
 
 ## react-markdown + rehype-highlight + rehype-raw + remark-gfm
 
-**선택 이유**: Notion에서 가져온 콘텐츠는 마크다운 문자열이다. 이걸 HTML로 렌더링해야 하는데, 단순 `dangerouslySetInnerHTML`은 XSS 위험이 있고 커스터마이징이 불가능하다.
+**선택 이유**: 글 본문은 마크다운 문자열이다. 이걸 HTML로 렌더링해야 하는데, 단순 `dangerouslySetInnerHTML`은 XSS 위험이 있고 커스터마이징이 불가능하다.
 
 `react-markdown`은 마크다운을 React 컴포넌트 트리로 변환하는데, 각 요소(`h1`, `p`, `code`, `pre` 등)를 커스텀 컴포넌트로 오버라이드할 수 있다. Tailwind 클래스도 이 시점에 붙인다.
 
 - `remark-gfm`: GitHub Flavored Markdown 지원. 테이블, 체크박스, 취소선이 여기서 처리된다.
 - `rehype-highlight`: `<pre><code class="language-js">` 블록에 syntax highlighting용 클래스를 붙인다. CSS는 `globals.css`에 직접 작성했다.
-- `rehype-raw`: Notion 컬러 커스텀 트랜스포머가 `<p><span style="color:...">` 같은 HTML을 출력하는데, 기본 react-markdown은 이걸 텍스트로 escape 처리한다. rehype-raw가 있어야 HTML로 인식된다.
+- `rehype-raw`: 본문에 `<details>`나 `<span style="color:...">` 같은 HTML을 섞어 쓴 글이 있는데, 기본 react-markdown은 이걸 텍스트로 escape 처리한다. rehype-raw가 있어야 HTML로 인식된다.
 
 ---
 
