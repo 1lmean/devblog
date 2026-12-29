@@ -148,7 +148,7 @@ Transformer는 Self-Attention을 통해 시퀀스 내 모든 토큰 쌍의 관�
 ## Model Architecture
 
 
-![01.svg](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-transformer/01.svg)
+![01.svg](../../public/images/ml-transformer/01.svg)
 
 
 ### Scaled Dot-Product Attention
@@ -220,7 +220,7 @@ Self-Attention의 수식 `softmax(QKᵀ / √d_k) · V` 은 토큰 순서를 전
 Encoder의 최종 출력이 Decoder 각 layerdml Cross Attention에 K, V로 입력됨.
 
 
-![02.svg](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-transformer/02.svg)
+![02.svg](../../public/images/ml-transformer/02.svg)
 
 
 Q는 Decoder 자신에서, K·V는 Encoder 출력에서 나옴.

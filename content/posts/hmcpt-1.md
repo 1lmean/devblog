@@ -25,7 +25,7 @@ tags:
 사실, 이 사이드 아이디어에는 초기버전(v0)이 있다. 
 
 
-![image.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/v0.png)
+![image.png](../../public/images/hmcpt/v0.png)
 
 
 얘도 RAG 써보겠다고 만든 거였는데, 뭐 얻은 것도 없이 허접하길래 다시 머리를 짜봤다고 볼 수 있다.
@@ -37,16 +37,16 @@ tags:
 매니페스트(Manyfast)로 PRD → 기능명세 → 유저플로우를 순서대로 뽑았다. 
 
 
-![홈(채팅 랜딩)](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/01.png)
+![홈(채팅 랜딩)](../../public/images/hmcpt/01.png)
 
 
-![사고 상황 입력](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/02.png)
+![사고 상황 입력](../../public/images/hmcpt/02.png)
 
 
-![사고 요약 확인/수정](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/03.png)
+![사고 요약 확인/수정](../../public/images/hmcpt/03.png)
 
 
-![판례 검색 및 분석 결과 표출, 채팅으로 후속 질문](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/04.png)
+![판례 검색 및 분석 결과 표출, 채팅으로 후속 질문](../../public/images/hmcpt/04.png)
 
 
 이 플로우는 그대로 지금 프론트엔드 구조에 남아 있다. `chat-landing`, `accident-summary`, `analysis-panel`, `disclaimer-modal` — 전부 기능명세 단계에서 나온 화면 단위가 그대로 위젯 이름이 됐다. 기획 문서와 코드 구조가 1:1로 대응되니 코드 되짚기가 편했다.

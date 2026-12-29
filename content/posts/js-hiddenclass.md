@@ -69,7 +69,7 @@ const user = {};
 V8엔진은 오프셋 없이 해당하는 히든 클래스(C01)을 생성함.
 
 
-![01.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/js-hiddenclass/01.png)
+![01.png](../../public/images/js-hiddenclass/01.png)
 
 
 해당 빈 객체에 프로퍼티를 추가하면,
@@ -86,7 +86,7 @@ V8엔진은 이전 히든 클래스(C01)의 모든 프로퍼티를 상속하여 
 이전 히든 클래스(C01)dpsms name 프로퍼티를 추가하는 경우, 새 히든 클래스(C02)로 전환된다는 전환정보(Transition Information)를 남김.
 
 
-![02.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/js-hiddenclass/02.png)
+![02.png](../../public/images/js-hiddenclass/02.png)
 
 
 따라서 V8엔진은 이를 통해 사전형 탐색(Dictionary Lookup)을 우회할 수 있음.
@@ -106,7 +106,7 @@ user.age = 30;
 이전 히든 클래스(C02)에는 age 프로퍼티가 추가되면 새 히든 클래스(C03)으로 전환된다는 정보를 담음.
 
 
-![03.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/js-hiddenclass/03.png)
+![03.png](../../public/images/js-hiddenclass/03.png)
 
 
 따라서 최종 히든 클래스는 C03이 되며, 빈 객체에 같은 순서(name → age)로 프로퍼티를 추가하는 경우에 언제나 C03을 참조함.

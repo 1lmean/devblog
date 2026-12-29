@@ -2,7 +2,7 @@
 
 개인 기술 블로그입니다.
 
-🔗 **[1lmeandevblog.vercel.app](https://1lmeandevblog.vercel.app/)**
+🔗 **[1lmeandev.vercel.app](https://1lmeandev.vercel.app/)**
 
 ## Tech Stack
 
