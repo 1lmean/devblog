@@ -15,6 +15,7 @@ export type PostMeta = {
   slug: string;
   tags: string[];
   category?: string;
+  featured?: boolean;
 };
 
 export type SearchablePostMeta = PostMeta & { searchText: string };
@@ -61,13 +62,14 @@ function readPostFile(dir: string, fileName: string): PostFile {
     description: data.description ? String(data.description) : undefined,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     category: data.category ? String(data.category) : undefined,
+    featured: data.featured === true,
     published,
     content: toSiteImagePaths(content),
   };
 }
 
-function toMeta({ slug, title, date, description, tags, category }: PostFile): PostMeta {
-  return { slug, title, date, description, tags, category };
+function toMeta({ slug, title, date, description, tags, category, featured }: PostFile): PostMeta {
+  return { slug, title, date, description, tags, category, featured };
 }
 
 /** 발행된 글을 최신순으로 읽는다. `published: false`인 초안은 빠진다. */

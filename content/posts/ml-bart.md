@@ -1,5 +1,6 @@
 ---
 title: BART
+featured: true
 date: '2026-07-22'
 description: '이해는 bert처럼, 말하기는 gpt처럼 …'
 category: ML
