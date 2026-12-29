@@ -4,7 +4,7 @@ import { getSearchablePosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "글 목록",
-  description: "Notion으로 작성한 글 목록입니다.",
+  description: "개발하면서 배운 내용을 기록한 글 목록입니다.",
 };
 
 export default async function Posts() {

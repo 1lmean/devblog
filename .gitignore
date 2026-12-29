@@ -42,3 +42,6 @@ next-env.d.ts
 
 .claude
 .agents
+
+# 초안은 공개 저장소에 올리지 않는다
+/content/drafts/

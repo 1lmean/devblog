@@ -2,6 +2,9 @@ import { getAllPosts } from "@/lib/posts";
 import { getSiteUrl } from "@/lib/site";
 import { escapeXml } from "@/lib/xml";
 
+/** 글은 빌드 시점의 Markdown 파일에서 읽으므로 피드도 빌드 때 만든다. */
+export const dynamic = "force-static";
+
 export async function GET() {
   const siteUrl = getSiteUrl();
   const posts = await getAllPosts();

@@ -9,8 +9,8 @@
 - **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS v4
-- **CMS**: Notion API (`@notionhq/client` v5)
-- **Markdown 변환**: `notion-to-md` + `react-markdown`
+- **Content**: Markdown (`content/posts`) + `gray-matter`
+- **Markdown 렌더링**: `react-markdown`
 - **Syntax Highlighting**: `rehype-highlight`
 - **Fonts**: Pretendard
 - **Deployment**: Vercel
@@ -18,7 +18,7 @@
 
 ## Features
 
-- Notion 데이터베이스 기반 포스트 관리
+- 저장소의 Markdown 파일로 포스트 관리
 - 태그 / 카테고리 분류 및 필터링
 - 다크모드 토글 (`next-themes`)
 - 반응형 디자인
@@ -27,6 +27,14 @@
 - RSS 피드 (`/rss.xml`)
 - OG 이미지 자동 생성 (`next/og`)
 - 프로젝트 페이지 (`/projects`)
+
+## Writing
+
+글은 `content/posts/<slug>.md`에 쓴다. 프론트매터와 작성 규칙은 [AGENTS.md](AGENTS.md)에 있다.
+
+```bash
+pnpm posts:check   # 프론트매터, 이미지 경로 검사
+```
 
 ## Project Structure
 
@@ -48,7 +56,7 @@ src/
 │   ├── ThemeToggle.tsx   # 다크모드 토글
 │   └── TagLinks.tsx      # 태그 링크
 └── lib/
-    ├── posts.ts          # Notion API 연동 (포스트)
+    ├── posts.ts          # Markdown 포스트 읽기
     ├── projects.ts       # 프로젝트 데이터
     ├── toc.ts            # 목차 파싱
     ├── site.ts           # 사이트 URL 유틸
@@ -66,7 +74,5 @@ pnpm dev
 환경변수 설정 (`.env.local`):
 
 ```
-NOTION_API_KEY=your_api_key
-NOTION_DATABASE_ID=your_database_id
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
