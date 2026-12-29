@@ -57,7 +57,7 @@ tags:
 ## 이벤트 루프의 사이클
 
 
-![01.svg](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/js-eventloop/01.svg)
+![01.svg](../../public/images/js-eventloop/01.svg)
 
 1. 이벤트 루프가 콜 스택을 확인
 2. 콜 스택이 비어있는 경우 마이크로태스크 큐의 작업을 모두 실행 (처리 중에 새로 추가되는 마이크로태스크도 모두 처리하며, 비어있지 않은 경우에는 콜 스택이 빌 때까지 대기)

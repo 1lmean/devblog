@@ -195,7 +195,7 @@ RLHF의 수만 개 라벨은 블랙박스이기 때문에 판단 근거가 모�
 01. SL (Supervised Learning): Critique → Revision 루프
 
 
-![01.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-cai/01.png)
+![01.png](../../public/images/ml-cai/01.png)
 
 
 초기 출발점은 RLHF로 학습된 helpful 모델로, 해당 모델은 도움은 되지만 아직 안전하지 않은 상태로 판단함. 
@@ -231,7 +231,7 @@ RLHF의 수만 개 라벨은 블랙박스이기 때문에 판단 근거가 모�
 SL 단계가 **모델의 초기 행동 분포를 잡아주는** 역할이라면, RL 단계는 **그 결과를 바탕으로 진짜 성능을 끌어올리는** 역할임. 
 
 
-![02.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-cai/02.png)
+![02.png](../../public/images/ml-cai/02.png)
 
 
 SL없이 RL만 하면 탐색 공간이 너무 넓어서 학습이 불안정해지기 때문에, SL-CAI로 같은 프롬프트에 응답 두 개를 생성하고, 별도의 피드백 모델(pretrained LM)에 원칙 하나와 두 응답을 보여주며 어느 응답이 더 무해한지를 평가하게 함.
@@ -240,7 +240,7 @@ SL없이 RL만 하면 탐색 공간이 너무 넓어서 학습이 불안정해�
 피드백 모델의 응답 형태는 Constitution 원칙에 따라 상이한데, 최신 구현에서는 CoT(Chain-of-Thought)를 통해 먼저 이유를 추론하게 하면 판단 품질이 향상됨을 제시함.
 
 
-![03.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-cai/03.png)
+![03.png](../../public/images/ml-cai/03.png)
 
 - log probability
 
@@ -295,7 +295,7 @@ SL 단계는 빠르고 안정적이지만 helpfulness를 희생하는 경향이 
 # - Conclusion
 
 
-![04.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-cai/04.png)
+![04.png](../../public/images/ml-cai/04.png)
 
 
 RLAIF란, 인간 라벨 없이 AI가  AI를 감독하는 구조를 최초로 체계화한 학습 체계를 의미함.

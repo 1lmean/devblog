@@ -28,7 +28,7 @@ Language Generation, Translation, and Comprehension_](https://arxiv.org/pdf/1910
 문장의 문맥을 양방향으로 이해하는 데 특화된 사전학습 모델로 **단어예측**에 특화된 모델임.
 
 
-![01.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-bart/01.png)
+![01.png](../../public/images/ml-bart/01.png)
 
 - **양방향 인코더(Bidirectional Encoder)**
 
@@ -51,7 +51,7 @@ Language Generation, Translation, and Comprehension_](https://arxiv.org/pdf/1910
 텍스트를 순차적으로 생성하는 **문장 생성(Natural Language Generation, NLG)** 작업에 혁신을 일으킨 모델임.
 
 
-![02.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-bart/02.png)
+![02.png](../../public/images/ml-bart/02.png)
 
 - **자기 회귀 디코더(Auto-Regressive Decoder)**
 
@@ -65,7 +65,7 @@ Language Generation, Translation, and Comprehension_](https://arxiv.org/pdf/1910
 ## 하이브리드 아키텍처:  BERT + GPT
 
 
-![03.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-bart/03.png)
+![03.png](../../public/images/ml-bart/03.png)
 
 
 BART는 기존의 두 대표적인 모델인 BERT와 GPT를 일반화하여 하나로 합친 형태임.

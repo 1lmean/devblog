@@ -10,10 +10,11 @@ assert.match(projectsSource, /url:\s*"https:\/\/hmcpt\.vercel\.app\/"/);
 assert.match(projectsSource, /thumbnail:\s*"\/images\/hmcpt\/01\.png"/);
 assert.match(projectsSource, /tech:\s*\[[\s\S]*"Next\.js"[\s\S]*"TypeScript"[\s\S]*\]/);
 assert.match(projectsSource, /images:\s*\[/);
-assert.match(projectsSource, /https:\/\/raw\.githubusercontent\.com\/1lmean\/devblog\/main\/public\/images\/hmcpt\/01\.png/);
-assert.match(projectsSource, /https:\/\/raw\.githubusercontent\.com\/1lmean\/devblog\/main\/public\/images\/hmcpt\/02\.png/);
-assert.match(projectsSource, /https:\/\/raw\.githubusercontent\.com\/1lmean\/devblog\/main\/public\/images\/hmcpt\/03\.png/);
-assert.match(projectsSource, /https:\/\/raw\.githubusercontent\.com\/1lmean\/devblog\/main\/public\/images\/hmcpt\/04\.png/);
+for (const name of ["01", "02", "03", "04"]) {
+  const src = `/images/hmcpt/${name}.png`;
+  assert.ok(projectsSource.includes(`src: "${src}"`));
+  assert.ok(existsSync(`public${src}`));
+}
 assert.match(projectsSource, /comment:\s*"/);
 
 assert.equal(existsSync("src/components/ProjectCard.tsx"), true);
@@ -39,5 +40,7 @@ assert.match(detailSource, /post\.slug\.startsWith\(`\$\{project\.slug\}-`\)/);
 assert.doesNotMatch(detailSource, /<Image[\s\S]*project\.thumbnail/);
 assert.match(detailSource, /project\.images\.map/);
 assert.match(detailSource, /image\.comment/);
-assert.match(detailSource, /관련 글/);
-assert.match(detailSource, /\/posts\/\$\{post\.slug\}/);
+assert.match(detailSource, /title="Related posts"/);
+assert.match(detailSource, /<PostRow[^>]*post=\{post\}/);
+const rowSource = readFileSync("src/components/PostRow.tsx", "utf8");
+assert.ok(rowSource.includes(`/posts/\${post.slug}`));

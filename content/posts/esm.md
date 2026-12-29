@@ -71,7 +71,7 @@ tags:
 
 - **live binding**
 
-    ![01.svg](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/esm/01.svg)
+    ![01.svg](../../public/images/esm/01.svg)
 
 
     export된 값은 복사되는 게 아니라 참조가 연결됨.
@@ -127,7 +127,7 @@ tags:
 정적분석이란, 프로그램을 실행하지 않고 코드 구조를 분석하는 과정을 의미함.
 
 
-![02.svg](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/esm/02.svg)
+![02.svg](../../public/images/esm/02.svg)
 
 
 따라서 ESM은
@@ -310,4 +310,4 @@ import/export가 선언적 구문이기 때문에
 파싱단계에서 의존성 확정이 가능하고, 이 차이가 Tree Shaking 가능 여부를 결정하게 됨.
 
 
-![03.svg](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/esm/03.svg)
+![03.svg](../../public/images/esm/03.svg)

@@ -40,7 +40,7 @@ LLM을 Gemini로 기본값 잡은 건 별 대단한 이유는 아니고, 처음�
 그래서 **법제처 국가법령정보 공동활용 Open API**로 갈아끼웠다. 여기는 판례 데이터를 영리 목적 포함해서 자유롭게 쓸 수 있다(대신 출처를 "법제처"로 명시해야 하고, 이건 안 지키면 역시 처벌 조항이 있다). 판례 목록 조회(`lawSearch.do`)와 본문 조회(`lawService.do`)를 OC 인증키로 부르는 방식이라, `embed.py`를 이 API 기준으로 새로 짰다.
 
 
-![01.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/01.png)
+![01.png](../../public/images/hmcpt/01.png)
 
 
 출처 표기 의무를 이행하기 위해 `DisclaimerModal`에 원래는 없던 _“데이터 출처: 법제처 국가법령정보센터 (open.law.go.kr)”_ 저 한 줄을 추가했는데, 저걸로 … 철컹철컹을 면할 수 있는건가 싶긴 하다. 
@@ -61,7 +61,7 @@ API 가이드 예시는 날짜 범위를 `20090101~20090130`처럼 시작과 끝
 정제한 판례를 `jhgan/ko-sroberta-multitask`로 문장 임베딩해서 ChromaDB에 저장했다. 처음 쌓인 코퍼스는 1,681건, 청크로는 32,544개였다(민사 19,840 / 형사 12,704).
 
 
-![05.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/hmcpt/05.png)
+![05.png](../../public/images/hmcpt/05.png)
 
 
 RAG 흐름 자체는 단순하다. 사용자가 사고 상황을 입력하면 → 그 문장을 임베딩해서 → Chroma에서 유사한 판례 청크를 검색하고 → 검색된 판례를 근거로 LLM이 과실비율을 분석한다.

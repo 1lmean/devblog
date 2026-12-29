@@ -25,7 +25,7 @@ tags:
 따라서, 이를 해결하기 위해 해당 논문에서는 **파라미터 메모리(BART)**와 **비파라미터 메모리(Dense Vector Index)**를 결합한 **RAG(검색 증강 생성)** 프레임워크를 제안함. 
 
 
-![01.png](https://raw.githubusercontent.com/1lmean/devblog/main/public/images/ml-rag/01.png)
+![01.png](../../public/images/ml-rag/01.png)
 
 
 ## 하이브리드 메모리 구조: Retriever(DPR) & Generator(BART)
