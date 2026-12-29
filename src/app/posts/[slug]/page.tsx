@@ -1,3 +1,5 @@
+import { BlogFrame } from "@/app/BlogFrame";
+import styles from "./article.module.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostBackButton } from "@/components/PostBackButton";
@@ -63,20 +65,20 @@ export default async function PostPage(props: Props) {
   const toc = extractToc(post.content);
 
   return (
-    <div className="flex flex-1 flex-col">
-      <div className="page-shell flex-1 pt-6 pb-40">
+    <BlogFrame>
+      <main className={`page-shell ${styles.article}`}>
         {/* 가운데 읽기 단 + 오른쪽 목차 (lg 이상) */}
         <div className="lg:grid lg:grid-cols-[1fr_minmax(0,42rem)_1fr] lg:gap-x-12">
           <div aria-hidden className="hidden lg:block" />
 
           <article className="min-w-0">
             <PostBackButton />
-            <header className="mt-14 border-b border-line pb-10 sm:mt-20">
-              <div className="flex gap-4 text-[11px] tabular-nums tracking-wide text-muted">
+            <header className="mt-10 border-b border-line pb-8 sm:mt-14">
+              <div className="flex gap-3 text-xs tabular-nums tracking-wide text-muted">
                 {post.category ? <span className="uppercase">{post.category}</span> : null}
                 <time dateTime={post.date}>{formatDotDate(post.date)}</time>
               </div>
-              <h1 className="mt-4 break-keep text-[1.75rem] font-normal leading-[1.3] tracking-[-0.02em] text-foreground sm:text-4xl">
+              <h1 className={styles.title} data-latin={/^[\x20-\x7e]+$/.test(post.title)}>
                 {post.title}
               </h1>
               {post.description ? (
@@ -99,14 +101,14 @@ export default async function PostPage(props: Props) {
               </details>
             ) : null}
 
-            <div className="pt-12">
+            <div className="pt-10">
               <Markdown content={post.content} />
             </div>
           </article>
 
           {toc.length > 0 ? (
             <aside className="hidden lg:block">
-              <div className="sticky top-24 mt-[11.5rem]">
+              <div className="sticky top-24 mt-20 max-h-[calc(100dvh-8rem)] overflow-y-auto">
                 <TableOfContents items={toc} />
               </div>
             </aside>
@@ -114,7 +116,7 @@ export default async function PostPage(props: Props) {
             <div aria-hidden className="hidden lg:block" />
           )}
         </div>
-      </div>
-    </div>
+      </main>
+    </BlogFrame>
   );
 }

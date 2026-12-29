@@ -1,0 +1,20 @@
+.article {
+  --muted: var(--secondary);
+  flex: 1;
+  padding-block: clamp(8rem, 10vw, 11rem) 8rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.title {
+  margin-top: 1rem;
+  font: 400 clamp(2rem, 5vw, 2.75rem) / 1.2 var(--display);
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.title[data-latin="true"] {
+  font-size: clamp(3.5rem, 8vw, 4.5rem);
+  line-height: 1;
+}
