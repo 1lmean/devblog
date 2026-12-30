@@ -19,7 +19,7 @@
   color: var(--foreground);
   --secondary: #bdbbb4;
 }
-.grid :is(h1, h2, .note p, .archive span) {
+.grid :is(h2, .note p, .archive span) {
   font-family: var(--display);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -40,15 +40,16 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   font-weight: 700;
+  text-transform: uppercase;
   z-index: 1;
 }
-.menu a:hover,
-.home > footer a:hover,
-.grid a:hover h2,
-.bio:hover small {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.14em;
+.menu a, .home > footer a, .grid a h2 {
+  background:linear-gradient(currentColor,currentColor) left bottom / 0% 1px no-repeat;
+  transition: background-size 180ms ease-out;
+}
+.menu a:hover, .home > footer a:hover, .grid a:hover h2 {background-size:100% 1px}
+@media(prefers-reduced-motion:reduce){
+  .menu a, .home > footer a, .grid a h2 {transition:none}
 }
 .grid {
   word-break: keep-all;
@@ -58,21 +59,12 @@
   padding: max(8vw, 98px) 28px 6vw;
   align-items: start;
 }
-.grid h1 {
-  grid-column: 1 / span 4;
-  font-size: 10vw;
-  line-height: 0.88;
-  letter-spacing: -0.03em;
-}
-.grid h1 em {
-  display: block;
-  font-style: italic;
-}
 .grid h2,
 .archive span {
   display: block;
   font-size: clamp(24px, 2.7vw, 66px);
   line-height: 1.12;
+  text-wrap: balance;
 }
 .grid small {
   display: block;
@@ -83,20 +75,15 @@
 .grid p {
   margin-top: 0.6vw;
 }
-.bio {
-  grid-column: 5 / span 2;
-  margin-top: max(13vw, 64px);
-}
 .post p,
 .home > footer {
   color: var(--secondary);
 }
 .post[data-slot="0"] {
-  grid-area: 2/2 / auto/span 2;
+  grid-area: 1/1 / auto/span 3;
 }
 .post[data-slot="1"] {
   grid-area: 2/4 / auto/span 2;
-  margin-top: 9vw;
 }
 .post[data-slot="2"] {
   grid-area: 3/1 / auto/span 2;
@@ -122,8 +109,8 @@
   line-height: 0.94;
 }
 .note {
-  grid-area: 2/6;
-  margin-top: 2vw;
+  grid-area: 1/5 / auto/span 2;
+  margin-top: 6vw;
 }
 .note p {
   font-size: max(19px, 1.7vw);
@@ -158,7 +145,7 @@
     padding: 128px 20px 30px;
     gap: 44px;
   }
-  .grid > * {
+  .grid > :not(h1) {
     width: 100%;
     margin-top: 0 !important;
   }
@@ -167,10 +154,6 @@
   }
   .menu {
     right: 20px;
-  }
-  .grid h1 {
-    font-size: 18vw;
-    max-width: 9em;
   }
   .grid h2,
   .archive span {
@@ -193,12 +176,64 @@
     max-width: 19em;
   }
   .project h2 {
-    font-size: 22vw;
+    font-size: 20vw;
   }
   .project p {
     margin-left: 0;
   }
   .home > footer {
     padding: 20px;
+  }
+}
+
+/* 글 상세 틀: 가로 헤더 + 선. 색은 먹색 하나만 쓴다 */
+.paper {
+  background: #f4f1e9;
+  color: #221e19;
+  --secondary: #635d54;
+}
+.paper > :is(header, footer) {
+  width: 91%;
+  max-width: 1660px;
+  margin-inline: auto;
+}
+.paper > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid;
+}
+.paper :is(.mark, .menu) {
+  position: static;
+}
+.paper .mark {
+  font-size: 42px;
+  letter-spacing: -0.04em;
+}
+.paper .menu {
+  display: flex;
+  gap: 24px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.035em;
+}
+.paper > footer {
+  padding: 18px 0 40px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 12px;
+  letter-spacing: 0.035em;
+}
+@media (max-width: 760px) {
+  .paper > :is(header, footer) {
+    width: 89%;
+  }
+  .paper .mark {
+    font-size: 34px;
+  }
+  .paper .menu {
+    gap: 14px;
+    letter-spacing: 0;
   }
 }

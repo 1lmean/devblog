@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import { useRef, useState, useEffect } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
@@ -18,8 +19,14 @@ function getHeadingText(children: React.ReactNode): string {
   if (typeof children === "string") return children;
   if (typeof children === "number") return String(children);
   if (Array.isArray(children)) return children.map(getHeadingText).join("");
-  if (children !== null && typeof children === "object" && "props" in children) {
-    return getHeadingText((children.props as { children?: React.ReactNode }).children);
+  if (
+    children !== null &&
+    typeof children === "object" &&
+    "props" in children
+  ) {
+    return getHeadingText(
+      (children.props as { children?: React.ReactNode }).children,
+    );
   }
   return "";
 }
@@ -76,34 +83,63 @@ function remarkRecoverStrongText() {
   };
 }
 
+function CodeBlock({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLPreElement>(null);
+  const [status, setStatus] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  async function copy() {
+    const el = ref.current!;
+    try {
+      await navigator.clipboard.writeText(el.textContent ?? "");
+      setStatus("복사 완료");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      setStatus("직접 복사");
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus(""), 1600);
+  }
+  return (
+    <div className="snippet">
+      <pre ref={ref} className="font-mono">
+        {children}
+      </pre>
+      <button
+        type="button"
+        onClick={copy}
+        data-status={status || undefined}
+        aria-live="polite"
+      >
+        {status || "복사"}
+      </button>
+    </div>
+  );
+}
+
+function heading(Tag: "h1" | "h2" | "h3") {
+  return function Heading({ children }: { children?: React.ReactNode }) {
+    const text = getHeadingText(children);
+    const id = slugify(text);
+    return (
+      <Tag id={id}>
+        <a className="anchor" href={"#" + id} aria-label={text + " 바로가기"}>
+          #
+        </a>
+        {children}
+      </Tag>
+    );
+  };
+}
+
 const components: Components = {
-  h1: ({ children, node: _node, ...props }) => (
-    <h1
-      {...props}
-      id={slugify(getHeadingText(children))}
-      className="mt-16 text-3xl font-bold tracking-tight text-foreground first:mt-0"
-    >
-      {children}
-    </h1>
-  ),
-  h2: ({ children, node: _node, ...props }) => (
-    <h2
-      {...props}
-      id={slugify(getHeadingText(children))}
-      className="mt-12 text-2xl font-semibold tracking-tight"
-    >
-      {children}
-    </h2>
-  ),
-  h3: ({ children, node: _node, ...props }) => (
-    <h3
-      {...props}
-      id={slugify(getHeadingText(children))}
-      className="mt-10 text-xl font-semibold tracking-tight"
-    >
-      {children}
-    </h3>
-  ),
+  h1: heading("h1"),
+  h2: heading("h2"),
+  h3: heading("h3"),
   p: (props) => (
     <p className="mt-4 leading-7 text-zinc-700 dark:text-zinc-300" {...props} />
   ),
@@ -114,10 +150,16 @@ const components: Components = {
     />
   ),
   ul: (props) => (
-    <ul className="my-4 list-disc space-y-2 pl-6 text-zinc-700 dark:text-zinc-300" {...props} />
+    <ul
+      className="my-4 list-disc space-y-2 pl-6 text-zinc-700 dark:text-zinc-300"
+      {...props}
+    />
   ),
   ol: (props) => (
-    <ol className="my-4 list-decimal space-y-2 pl-6 text-zinc-700 dark:text-zinc-300" {...props} />
+    <ol
+      className="my-4 list-decimal space-y-2 pl-6 text-zinc-700 dark:text-zinc-300"
+      {...props}
+    />
   ),
   li: (props) => <li className="leading-7" {...props} />,
   blockquote: (props) => (
@@ -145,23 +187,26 @@ const components: Components = {
       </code>
     );
   },
-  pre: (props) => (
-    <pre
-      className="my-6 overflow-x-auto rounded-md border border-line bg-foreground/[0.03] p-4 font-mono text-sm"
-      {...props}
-    />
+  pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+  hr: (props) => (
+    <hr className="my-10 border-zinc-200 dark:border-zinc-700" {...props} />
   ),
-  hr: (props) => <hr className="my-10 border-zinc-200 dark:border-zinc-700" {...props} />,
   table: (props) => (
     <div className="my-6 overflow-x-auto">
       <table className="w-full border-collapse text-left text-sm" {...props} />
     </div>
   ),
   th: (props) => (
-    <th className="border border-zinc-200 bg-zinc-100 px-3 py-2 font-semibold dark:border-zinc-700 dark:bg-zinc-800" {...props} />
+    <th
+      className="border border-zinc-200 bg-zinc-100 px-3 py-2 font-semibold dark:border-zinc-700 dark:bg-zinc-800"
+      {...props}
+    />
   ),
   td: (props) => (
-    <td className="border border-zinc-200 px-3 py-2 dark:border-zinc-700" {...props} />
+    <td
+      className="border border-zinc-200 px-3 py-2 dark:border-zinc-700"
+      {...props}
+    />
   ),
 };
 

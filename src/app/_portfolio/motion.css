@@ -1,0 +1,326 @@
+.portfolio {
+  position: relative;
+  isolation: isolate;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  .entryHover {
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: #f5f4f4;
+    border-radius: 7px;
+  }
+  :is(a, button, summary, [data-zoom]):focus-visible {
+    outline: 2px solid #858581;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  :is(button, summary, .entry, .more, header a, .pagination a) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .entry,
+  .more,
+  header a,
+  .pagination a,
+  .filters button,
+  .activeFilters button,
+  .moreLinks button {
+    transition:
+      scale 0.16s var(--ease-out),
+      color 0.16s,
+      background-color 0.16s;
+  }
+  .entry:active {
+    scale: 0.994;
+  }
+  :is(
+    .filters button,
+    .pagination a,
+    .moreLinks button,
+    .activeFilters button
+  ):active {
+    scale: 0.95;
+  }
+  .moreLinks a,
+  .reading .markdown-content a,
+  .postTags a {
+    transition:
+      text-decoration-color 0.17s,
+      color 0.17s;
+  }
+  & > header nav a,
+  .more,
+  .directory .pagination a,
+  .postTags a,
+  .activeFilters button,
+  .moreLinks button {
+    display: inline-block;
+    position: relative;
+    text-decoration: none;
+    &:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      height: 1px;
+      background: currentColor;
+      inset: auto 0 1px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms cubic-bezier(0.25, 0.75, 0.3, 1);
+    }
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  .directory .pagination a::after {
+    left: 50%;
+    right: auto;
+    width: 1.75em;
+    bottom: 7px;
+    translate: -50% 0;
+  }
+  .directory .pagination a:not([rel])::after {
+    width: 1ch;
+  }
+  a .go {
+    display: inline-block;
+    color: inherit;
+    transition: transform 0.22s var(--ease-out);
+  }
+  a:is(:hover, :focus-visible) .go {
+    transform: translateX(3px);
+  }
+  .searchLine {
+    position: relative;
+  }
+  .searchLine kbd {
+    position: absolute;
+    right: 2px;
+    bottom: 10px;
+    font: 13px/20px var(--font-geist-mono);
+    color: #83837e;
+    pointer-events: none;
+    transition: opacity 0.14s;
+  }
+  .searchLine:focus-within kbd,
+  .searchLine input:not(:placeholder-shown) + kbd {
+    opacity: 0;
+  }
+  .searchLine::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--mute);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.21s var(--ease-out);
+  }
+  .searchLine:focus-within::after {
+    transform: scaleX(1);
+  }
+  .searchLine #post-search:focus {
+    border-color: var(--line);
+  }
+  summary {
+    transition: color 0.16s;
+  }
+  summary:hover {
+    color: var(--ink);
+  }
+  details:not(.filters, .mobileContents) > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+  }
+  details:not(.filters, .mobileContents) > summary::after {
+    content: "+";
+    font-size: 16px;
+    transition: transform 0.18s var(--ease-out);
+  }
+  details[open]:not(.filters, .mobileContents) > summary::after {
+    transform: rotate(45deg);
+  }
+  details[open] > :not(summary),
+  .activeFilters,
+  .demo output,
+  .demo .eventlog,
+  .demo .bundle,
+  .demo .compare {
+    animation: soft-in 0.19s var(--ease-out);
+  }
+  .controls > div {
+    isolation: isolate;
+    position: relative;
+  }
+  .controls > div[data-ready] button[aria-pressed="true"] {
+    box-shadow: none;
+    background: transparent;
+  }
+  .controls .thumb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    background: white;
+    box-shadow: var(--edge);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+  .controls > div[data-ready] .thumb {
+    transition:
+      transform 0.24s var(--ease-out),
+      width 0.24s var(--ease-out);
+  }
+  .demo .controls button {
+    transition:
+      color 0.16s,
+      scale 0.15s;
+  }
+  .controls button:hover {
+    color: var(--ink);
+  }
+  .siteplan button:hover {
+    scale: 1.05;
+  }
+  .reading .sideContents a[aria-current] {
+    color: var(--ink);
+    font-weight: 550;
+  }
+  .reading .sideContents a:hover {
+    color: var(--ink);
+  }
+  .reading .markdown-content .anchor {
+    position: absolute;
+    right: 100%;
+    width: 20px;
+    color: #868681;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.16s;
+  }
+  .reading .markdown-content :is(h1, h2, h3) {
+    position: relative;
+  }
+  .reading .markdown-content :is(h1, h2, h3):hover .anchor,
+  .reading .markdown-content .anchor:focus-visible {
+    opacity: 1;
+  }
+  .reading .markdown-content :is(h1, h2, h3):target,
+  .lab:target {
+    animation: target-glow 1.35s ease-out;
+  }
+  .reading .snippet {
+    position: relative;
+    margin-bottom: 26px;
+  }
+  .snippet button {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: white;
+    color: var(--mute);
+    font-size: 12px;
+    line-height: 20px;
+    box-shadow: var(--edge);
+    transition:
+      opacity 0.15s,
+      scale 0.15s;
+  }
+  .snippet button:active {
+    scale: 0.96;
+  }
+  [data-zoom] {
+    cursor: zoom-in;
+  }
+  dialog.viewer {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: 96vw;
+    max-height: 95dvh;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    cursor: zoom-out;
+  }
+  .viewer::backdrop {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .viewer[open] {
+    animation: zoom-in 0.2s var(--ease-out);
+  }
+  .viewer img {
+    max-width: 94vw;
+    max-height: 83dvh;
+    width: auto;
+    height: auto;
+    filter: none;
+    box-shadow: none;
+  }
+  .viewer button {
+    position: fixed;
+    top: 12px;
+    right: 18px;
+    padding: 8px;
+    font-size: 14px;
+    color: var(--mute);
+  }
+}
+body:has(dialog.viewer[open]) {
+  overflow: hidden;
+}
+@keyframes soft-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes target-glow {
+  from {
+    background: #efefec;
+  }
+  to {
+    background: transparent;
+  }
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.978);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio[data-enhanced] .entry:hover:not(:focus-visible) {
+    background: transparent;
+  }
+  .portfolio .snippet:not(:hover, :focus-within) button:not([data-status]) {
+    opacity: 0;
+  }
+}
+@media (hover: none) {
+  .portfolio .searchLine kbd {
+    display: none;
+  }
+  .portfolio .reading .snippet pre code {
+    padding-top: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio *,
+  .portfolio *::before,
+  .portfolio *::after {
+    animation: none !important;
+    transition: none !important;
+    scale: none !important;
+  }
+}

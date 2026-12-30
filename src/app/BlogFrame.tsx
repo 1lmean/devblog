@@ -12,34 +12,48 @@ const instrument = Instrument_Serif({
 });
 
 const hahmlet = Hahmlet({
-  weight: "400",
+  weight: ["400", "500"],
   variable: "--font-hahmlet",
   preload: false,
   adjustFontFallback: false,
 });
 
-export function BlogFrame({ children }: { children: React.ReactNode }) {
+type Props = {
+  children: React.ReactNode;
+  /** home: 여백에 띄운 로고와 세로 메뉴, article: 가로 헤더와 아래 선 */
+  variant?: "home" | "article";
+};
+
+export function BlogFrame({ children, variant = "home" }: Props) {
+  const isArticle = variant === "article";
   return (
-    <div className={`${styles.home} ${instrument.variable} ${hahmlet.variable}`}>
+    <div
+      className={`${styles.home} ${isArticle ? styles.paper : ""} ${instrument.variable} ${hahmlet.variable}`}
+    >
       <header>
         <Link className={styles.mark} href="/">
           1lmean/
         </Link>
         <nav className={styles.menu} aria-label="주 메뉴">
-          <Link href="/posts">BLOG</Link>
-          <Link href="/projects">PROJECTS</Link>
-          <Link href="/about">ABOUT</Link>
+          <Link href="/posts">Blog</Link>
+          <Link href="/projects">Projects</Link>
+          <Link href="/about">About</Link>
           <a href="/rss.xml">RSS</a>
         </nav>
       </header>
       {children}
       <footer>
-        <span>
-          ©{new Date().getFullYear()} 1lmean ·{" "}
-          <a href="https://github.com/1lmean">GitHub</a> ·{" "}
-          <a href="/rss.xml">RSS</a>
-        </span>
+        {isArticle ? (
+          <Link href="/posts">← Blog</Link>
+        ) : (
+          <span>
+            ©{new Date().getFullYear()} 1lmean ·{" "}
+            <a href="https://github.com/1lmean">GitHub</a> ·{" "}
+            <a href="/rss.xml">RSS</a>
+          </span>
+        )}
         <ThemeToggle />
+        {isArticle ? <a href="#">↑ Top</a> : null}
       </footer>
     </div>
   );

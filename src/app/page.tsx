@@ -1,74 +1,61 @@
-import fs from "node:fs";
 import Link from "next/link";
-import { BlogFrame } from "./BlogFrame";
-import { formatDotDate } from "@/lib/format-date";
 import { getAllPosts } from "@/lib/posts";
-import { projects } from "@/lib/projects";
-import styles from "./home.module.css";
-
+import { formatDotDate } from "@/lib/format-date";
+import { Shell, List } from "./_portfolio/Shell";
+export const metadata = {
+  title: { absolute: "한선민 · AI Engineer | 1lmean" },
+  description:
+    "영상 분석, 관제 웹앱과 공공조달 AI를 개발한 한선민의 프로젝트와 기술 글입니다.",
+};
 export default async function Home() {
   const posts = await getAllPosts();
   const recent = posts.slice(0, 5);
-  const featured = recent.find((post) => post.featured) ?? recent[0];
-  const counts = new Map<string, number>();
-  for (const { category } of posts) {
-    if (category) counts.set(category, (counts.get(category) ?? 0) + 1);
-  }
-  const project = projects[0];
-  const bio = fs.readFileSync("content/bio.txt", "utf8").trim();
-
+  const featured = recent.find((p) => p.featured) ?? recent[0];
   return (
-    <BlogFrame>
-      <main className={styles.grid}>
-        <h1>
-          dig in the <em>hard way.</em>
-        </h1>
-        <Link href="/about" className={styles.bio}>
-          <small>(About) @1lmean</small>
-          <p>{bio}</p>
-        </Link>
-        {recent.map((post, index) => (
-          <Link
-            key={post.slug}
-            href={`/posts/${post.slug}`}
-            className={styles.post}
-            data-slot={index}
-          >
-            <small>
+    <Shell>
+      <section>
+        <h2>Now</h2>
+        <p>
+          CCTV 영상 분석 모델과 실시간 관제 웹앱을 개발했습니다. 지금은 세모에서
+          공공조달 견적 AI의 성능을 검증하고 물품 데이터를 정리합니다.
+        </p>
+      </section>
+      <List />
+      <section>
+        <h2>Posts</h2>
+        {recent.map((post) => (
+          <Link className="entry" key={post.slug} href={"/posts/" + post.slug}>
+            {post.title}
+            <span>
+              {post === featured ? "추천 · " : ""}
               {formatDotDate(post.date)} · {post.category}
-            </small>
-            <h2
-              data-short={post.title.length <= 5}
-              className={post === featured ? styles.featured : undefined}
-            >
-              {post.title}
-            </h2>
-            {post.description && <p>{post.description}</p>}
+            </span>
           </Link>
         ))}
-        <aside className={styles.note}>
-          <small>(Note)</small>
-          <p>Using AI as a tool — never as the point.</p>
-        </aside>
-        <Link href="/posts" className={styles.archive}>
-          <small>(Category)</small>
-          {[...counts]
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([name, count]) => (
-              <span key={name}>
-                {name} {count}
-              </span>
-            ))}
-          <u>View all posts ({posts.length})</u>
+        <Link className="more" aria-label="전체 글 보기" href="/posts">
+          All{" "}
+          <i aria-hidden="true" className="go not-italic">
+            →
+          </i>
         </Link>
-        {project && (
-          <Link href={`/projects/${project.slug}`} className={styles.project}>
-            <small>(Project) {project.tech.join(" · ")}</small>
-            <h2>{project.title}</h2>
-            <p>{project.description}</p>
-          </Link>
-        )}
-      </main>
-    </BlogFrame>
+      </section>
+      <section>
+        <h2>Experience</h2>
+        <p>
+          엔씨하이 · AI 성능 평가 <span>2026.08 – 현재</span>
+        </p>
+        <p>
+          넥스리얼 · 컴퓨터 비전, 프론트엔드 <span>2020.04 – 2025.09</span>
+        </p>
+      </section>
+      <section className="moreLinks">
+        <h2>More</h2>
+        <nav aria-label="More">
+          <a href="https://github.com/1lmean">GitHub</a>
+          <a href="mailto:seonmin0215@icloud.com">Email</a>
+          <a href="/rss.xml">RSS</a>
+        </nav>
+      </section>
+    </Shell>
   );
 }

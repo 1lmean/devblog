@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import type { TocItem } from "@/lib/toc";
 
-export function TableOfContents({ items, showTitle = true }: { items: TocItem[]; showTitle?: boolean }) {
+export function TableOfContents({
+  items,
+  showTitle = true,
+}: {
+  items: TocItem[];
+  showTitle?: boolean;
+}) {
   const [activeId, setActiveId] = useState<string>("");
 
   useEffect(() => {
@@ -36,7 +42,7 @@ export function TableOfContents({ items, showTitle = true }: { items: TocItem[];
   return (
     <nav aria-label="목차">
       {showTitle ? (
-        <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">Contents</p>
+        <p className="mb-3 text-[13px] font-medium text-muted">목차</p>
       ) : null}
       <ul className="space-y-1.5">
         {items.map((item) => (
@@ -45,6 +51,7 @@ export function TableOfContents({ items, showTitle = true }: { items: TocItem[];
             style={{ paddingLeft: `${(item.level - baseLevel) * 12}px` }}
           >
             <a
+              aria-current={activeId === item.id ? "location" : undefined}
               href={`#${item.id}`}
               className={[
                 "block text-sm leading-snug transition-colors",

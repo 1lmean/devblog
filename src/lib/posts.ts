@@ -84,10 +84,15 @@ export async function getAllPosts(): Promise<PostMeta[]> {
   return readPublishedPosts().map(toMeta);
 }
 
+export function openingQuote(content: string) {
+  return content.match(/^\s*((?:>[^\n]*(?:\n|$))+)(?=\s*\n|$)/)?.[1];
+}
+
 export async function getSearchablePosts(): Promise<SearchablePostMeta[]> {
   return readPublishedPosts().map((post) => ({
     ...toMeta(post),
-    searchText: markdownToSearchText(post.content),
+    description: markdownToSearchText(openingQuote(post.content) ?? ""),
+    searchText: markdownToSearchText([post.description, post.content].join("\n")),
   }));
 }
 

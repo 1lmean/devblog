@@ -110,7 +110,7 @@ export default async function About() {
             >
               <Link
                 href={project.href}
-                className="text-base leading-7 text-foreground hover:underline hover:decoration-1 hover:underline-offset-4 sm:text-lg"
+                className="text-base leading-7 text-foreground bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-200 hover:bg-[length:100%_1px] motion-reduce:transition-none sm:text-lg"
               >
                 {project.title}
               </Link>
