@@ -1,0 +1,115 @@
+.chart {
+  margin: 36px 0 12px;
+  font-size: 14px;
+  color: #70706b;
+  font-variant-numeric: tabular-nums;
+}
+.bar,
+.bar > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.chart .bar button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  padding: 6px 0;
+  border: 0;
+  cursor: pointer;
+  transition: color 0.16s;
+}
+.chart .bar button:hover,
+.chart .bar button[aria-pressed="true"] {
+  color: #232320;
+}
+.chart .bar button[aria-pressed="true"] {
+  font-weight: 600;
+}
+.plot {
+  position: relative;
+  margin: 22px 12px 44px 36px;
+  height: clamp(180px, 32vw, 224px);
+  cursor: crosshair;
+  font-size: 12px;
+  outline-offset: 6px;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+}
+.grid,
+.tick,
+.grid span,
+.guide,
+.guide i,
+.tip {
+  position: absolute;
+}
+.grid {
+  width: 100%;
+  border-top: 1px solid #efefed;
+}
+.grid span {
+  right: calc(100% + 9px);
+  transform: translateY(-50%);
+}
+.tick {
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+}
+.guide {
+  height: 100%;
+  border-left: 1px solid #ddd;
+  pointer-events: none;
+}
+.guide i {
+  width: 10px;
+  height: 10px;
+  background: #393935;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-55%, -50%);
+}
+.guide i:nth-child(2) {
+  background: #999995;
+}
+.tip {
+  top: 20%;
+  background: white;
+  padding: 8px 12px;
+  white-space: nowrap;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px #0000000a,
+    0 3px 12px #0001;
+  line-height: 1.7;
+}
+.tip div {
+  color: #393935;
+}
+.tip div:before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  border-top: 2px solid #393935;
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.tip div + div:before {
+  border-top: 2px dashed #999995;
+}
+.note {
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.chart .tick,
+.chart .grid span {
+  white-space: nowrap;
+  width: max-content;
+}
+.chart .plot:focus-visible {
+  outline: 1px solid #d2d2ce;
+  border-radius: 3px;
+}

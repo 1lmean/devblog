@@ -1,3 +1,4 @@
+import Curves from "./Curves";
 import Demo from "./Demo";
 import Image from "next/image";
 import training from "./training.png";
@@ -195,16 +196,25 @@ export default function Study() {
             탐지·추적과 하나의 파이프라인으로 합쳤습니다. 프레임워크가 하나로
             줄어 단계별 모델을 따로 교체하고 비교할 수 있게 됐습니다.
           </p>
-          <figure style={{ marginTop: "18px" }}>
-            <Image
-              src={training}
-              alt="Action Transformer의 손실과 정확도 학습 곡선 두 쌍"
-            />
-            <figcaption>
-              Action Transformer를 PyTorch로 옮긴 뒤의 학습 곡선. 속도(velocity)
-              입력을 포함한 경우와 뺀 경우를 비교했습니다. (2022년 8월)
-            </figcaption>
-          </figure>
+          <Curves />
+          <details>
+            <summary>원본 학습 그래프 · 2022.08</summary>
+            <figure style={{ marginTop: "18px" }}>
+              <Image
+                src={training}
+                style={{ filter: "none" }}
+                alt="Action Transformer의 손실과 정확도 학습 곡선 두 쌍"
+              />
+              <figcaption>
+                Action Transformer를 PyTorch로 옮긴 뒤의 학습 곡선.
+                속도(velocity) 입력을 포함한 경우와 뺀 경우를 비교했습니다. 실험
+                A와 B는 각각 왼쪽과 오른쪽입니다. 실선은 원본의 청록색, 점선은
+                주황색입니다. 수치는 각 구간에서 읽은 선 중심의 중앙값이며, 옅은
+                영역은 원본의 변동 폭입니다. 판독이 어려운 구간은 —로
+                표시했습니다.
+              </figcaption>
+            </figure>
+          </details>
         </div>
       </div>
 
@@ -217,7 +227,7 @@ export default function Study() {
             <table>
               <tbody>
                 <tr>
-                  <th>과제</th>
+                  <th style={{ width: "184px" }}>과제</th>
                   <th>한 일</th>
                 </tr>
                 <tr>
@@ -225,7 +235,9 @@ export default function Study() {
                     선박 CCTV 안전운항 지원
                     <br />
                     <span style={{ fontWeight: "400", color: "var(--mute)" }}>
-                      2022.05 ~ 2022.10, 과제 총괄
+                      2022.05 ~ 2022.10
+                      <br />
+                      개발 단독
                     </span>
                   </td>
                   <td>
@@ -241,7 +253,9 @@ export default function Study() {
                     생활 CCTV 이상상황 2차 판정
                     <br />
                     <span style={{ fontWeight: "400", color: "var(--mute)" }}>
-                      2023.05 ~ 2024.02, 개발 단독
+                      2023.05 ~ 2024.02
+                      <br />
+                      개발 단독
                     </span>
                   </td>
                   <td>
