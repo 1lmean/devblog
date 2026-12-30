@@ -3,7 +3,7 @@ import { getAllPosts } from "@/lib/posts";
 import { formatDotDate } from "@/lib/format-date";
 import { Shell, List } from "./_portfolio/Shell";
 export const metadata = {
-  title: { absolute: "한선민 · AI Engineer | 1lmean" },
+  title: { absolute: "한선민 · Software Engineer | 1lmean" },
   description:
     "영상 분석, 관제 웹앱과 공공조달 AI를 개발한 한선민의 프로젝트와 기술 글입니다.",
 };
