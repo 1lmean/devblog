@@ -172,14 +172,11 @@
   .reading > h1,
   .pjhead h1 {
     font-family: var(--font-pretendard), sans-serif;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     line-height: 24px;
     letter-spacing: normal;
     text-wrap: balance;
-  }
-  .reading > h1 {
-    font-size: 20px;
   }
   .reading .markdown-content :is(h1, h2, h3, h4, h5, h6) {
     font-size: 16px;
