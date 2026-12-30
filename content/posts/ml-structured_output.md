@@ -18,6 +18,8 @@ tags:
 근데 LLM 구조화 출력(structured output)을 다루다가 (그러니까, 제미나이 api의 responseSchema 결과를 다루다가) 근거(reasoning)와 결론(conclusion)을 같이 받아야 하는 스키마에서, 결론 필드를 근거 필드보다 앞에 두면 reasoning이 실제 근거를 따라가는 게 아니라 이미 나온 결론을 사후적으로 정당화하는 텍스트처럼 나오는 경우가 있었음. 
 
 
+<div data-example="order">
+
 ```json
 // 결론이 먼저 오는 스키마 — 문제가 생기기 쉬운 순서
 {
@@ -35,6 +37,7 @@ tags:
 }
 ```
 
+</div>
 
 ## 원인: 자기회귀 생성 구조
 

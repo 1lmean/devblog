@@ -133,6 +133,8 @@ V = X_encoder @ W_V  ┘← Encoder에서
 Self-Attention은 시퀀스 내 모든 토큰 쌍을 **한 번에** 직접 연결하기 때문에, 거리가 멀어도 의존성 학습이 용이함. → Transformer가 RNN을 대체할 수 있었던 이유
 
 
+<div data-example="attention"></div>
+
 # Transformer
 
 
@@ -148,7 +150,11 @@ Transformer는 Self-Attention을 통해 시퀀스 내 모든 토큰 쌍의 관�
 ## Model Architecture
 
 
+<div data-example="architecture">
+
 ![01.svg](../../public/images/ml-transformer/01.svg)
+
+</div>
 
 
 ### Scaled Dot-Product Attention
@@ -220,7 +226,11 @@ Self-Attention의 수식 `softmax(QKᵀ / √d_k) · V` 은 토큰 순서를 전
 Encoder의 최종 출력이 Decoder 각 layerdml Cross Attention에 K, V로 입력됨.
 
 
+<div data-example="layer">
+
 ![02.svg](../../public/images/ml-transformer/02.svg)
+
+</div>
 
 
 Q는 Decoder 자신에서, K·V는 Encoder 출력에서 나옴.

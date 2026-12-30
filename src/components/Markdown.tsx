@@ -1,5 +1,6 @@
 "use client";
 
+import { ArticleExample } from "./ArticleExample";
 import type React from "react";
 import { useRef, useState, useEffect } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -137,6 +138,14 @@ function heading(Tag: "h1" | "h2" | "h3") {
 }
 
 const components: Components = {
+  div: ({ node, ...props }) => {
+    const example = node?.properties.dataExample;
+    return typeof example === "string" ? (
+      <ArticleExample kind={example}>{props.children}</ArticleExample>
+    ) : (
+      <div {...props} />
+    );
+  },
   h1: heading("h1"),
   h2: heading("h2"),
   h3: heading("h3"),
