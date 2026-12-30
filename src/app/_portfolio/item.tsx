@@ -4,18 +4,25 @@ export default function Study() {
     <article className="pj" id="item">
       <div className="pjhead">
         <div className="tag">엔씨하이㈜ · 2026.11 ~ 현재</div>
-        <h1>물품 ID 정규화</h1>
+        <h1>세모 물품 데이터 정규화</h1>
         <p>
-          공급사마다 다르게 등록된 같은 물건에 같은 ID를 부여해, 공급사 간 가격
-          비교와 발주가 가능하도록 만드는 작업입니다.
+          세 공급처의 물품 목록을 통합해 같은 제품의 가격을 비교하고 포장 단위에
+          맞춰 발주할 수 있도록 제품과 포장에 각각 ID를 부여합니다. 연구원의
+          재고·자산 관리 시스템과 연동하고 자연어로 요청한 물품을 실제 제품에
+          연결하는 데도 이 ID를 사용할 계획입니다.
         </p>
       </div>
       <p>
-        예를 들어 펜 한 자루의 가격을 비교할 때는 색보다 한 묶음에 몇 자루가
-        들어 있는지가 중요합니다. 제품과 포장을 따로 구분하면 같은 물품을 두
-        가지 기준으로 볼 수 있습니다.
+        같은 볼펜을 한 자루씩 팔기도 하고 열두 자루씩 묶어 팔기도 합니다. 한
+        자루당 가격을 비교할 때는 같은 제품으로 묶고, 발주할 때는 두 포장을
+        구분해야 합니다.
       </p>
       <Demo slug="item" />
+      <p>
+        <strong>덜어내도 같은 물건이면 포장, 아니면 제품입니다.</strong>{" "}
+        용량·매수·들이 수는 포장으로 구분했습니다. 반면 대형 커터와 소형 커터,
+        M6 볼트와 M8 볼트는 규격이 달라 서로 다른 제품으로 분리했습니다.
+      </p>
       <details>
         <summary>담당 업무와 기술 · 주요 수치</summary>
         <div className="meta">
@@ -23,7 +30,11 @@ export default function Study() {
             <span>참여</span>단독 수행
           </div>
           <div>
-            <span>규모</span>운영 506,859행
+            <span>규모</span>시약 381,509행 · 일반 물품 144,660행
+          </div>
+          <div>
+            <span>반영</span>시약은 개발 DB에 테이블 5개를 만들어 적재 완료 ·
+            운영 DB 반영 전
           </div>
           <div>
             <span>역할</span>ID 체계 설계, 규칙과 모듈 작성, 검수 설계, DB
@@ -37,17 +48,25 @@ export default function Study() {
 
         <div className="kpis">
           <div className="kpi">
-            <div className="v">99.4%</div>
+            <div className="v">99.3%</div>
             <div className="c">
-              시약 381,509행의
+              시약 제품 ID 부여율
               <br />
-              제품 ID 부여율
+              378,955 / 381,509행 · 12월 22일
+            </div>
+          </div>
+          <div className="kpi">
+            <div className="v">94.3%</div>
+            <div className="c">
+              일반 물품 제품 ID 부여율
+              <br />
+              144,660행 · v4.8 기준
             </div>
           </div>
           <div className="kpi">
             <div className="v">97.7~99.7%</div>
             <div className="c">
-              제품 묶음 재현율
+              시약 제품 묶음 재현율
               <br />
               LLM 평가 · 사람 검수 전
             </div>
@@ -55,9 +74,9 @@ export default function Study() {
           <div className="kpi">
             <div className="v">97.0~100%</div>
             <div className="c">
-              제품 묶음 정밀도
+              시약 제품 묶음 정밀도
               <br />
-              LLM 평가 · 공통번호 분류별
+              LLM 평가 · 사람 검수 전
             </div>
           </div>
           <div className="kpi">
@@ -68,6 +87,16 @@ export default function Study() {
               확인되지 않던
               <br />
               시약 번호
+            </div>
+          </div>
+          <div className="kpi">
+            <div className="v">
+              <small>26.0% →</small>3.8%
+            </div>
+            <div className="c">
+              일반 물품 과병합률
+              <br />
+              원문 유사 쌍 · LLM 판정 · v5.1
             </div>
           </div>
         </div>
@@ -110,12 +139,12 @@ export default function Study() {
             </div>
             <div className="a both"></div>
             <div className="n">
-              <b>옵션</b>색처럼 가격을 가르지 않는 속성
+              <b>옵션</b>색처럼 제품을 나누지 않는 속성
             </div>
           </div>
           <p className="note">
             기존 물품 테이블은 그대로 두고 ID 테이블만 얹어, 화면과 API를 고치지
-            않고 적용할 수 있게 했습니다.
+            않고 적용하는 구조로 설계했습니다.
           </p>
         </div>
       </div>
@@ -133,8 +162,8 @@ export default function Study() {
             </div>
             <p style={{ margin: "0" }}>
               같은 제품·포장의 색 묶음 128개 중 <b>62%</b>는 색이 달라도 가격이
-              같았습니다. 색이 가격을 가르지 않으므로 ID가 아니라 옵션으로
-              두었습니다.
+              같았습니다. 나머지 38%는 가격이 달랐지만, 같은 경우가 더 많아 색은
+              ID가 아니라 옵션으로 두었습니다.
             </p>
           </div>
         </div>
@@ -172,6 +201,18 @@ export default function Study() {
                   <td>규칙을 모르는 독립 검수</td>
                   <td className="k">원천 오류 13건 발견</td>
                 </tr>
+                <tr>
+                  <td>미확정 제품</td>
+                  <td>모델이 원문을 다시 읽고 제품 사전에 연결</td>
+                  <td>연결 근거가 부족하면 미확정으로 유지</td>
+                  <td>독립 검수에서 판정 가능한 90행 중 56행만 일치(62.2%)</td>
+                </tr>
+                <tr>
+                  <td>구성품 수</td>
+                  <td>‘2종’, ‘2P’를 1세트로 해석</td>
+                  <td>일괄 변환 규칙 제거</td>
+                  <td>세 차례 수정할 때마다 다른 오류 발생</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -179,11 +220,42 @@ export default function Study() {
       </div>
 
       <div className="row">
+        <h2 id="general-items" className="lab">
+          <a href="#general-items">일반 물품에서 잘못 묶인 제품 줄이기</a>
+        </h2>
+        <div className="con">
+          <p>
+            상품명이 비슷해도 볼트의 지름처럼 숫자 하나가 다르면 서로 바꿔 쓸 수
+            없습니다. 숫자로 적힌 규격과 재고번호(NSN)를 기준으로 제품을
+            분리했습니다. 원문이 비슷한 물품 쌍을 새로 뽑아 LLM으로 판정한 결과,
+            서로 다른 제품을 하나로 묶은 비율은 v4.9.3의 26.0%에서 v5.1의 3.8%로
+            낮아졌습니다.
+          </p>
+          <p>
+            세트 구성과 치수 단위를 읽는 규칙도 수정했습니다. 규격이 바뀐 행에서
+            새 규격이 원문과 일치한 비율은 60.4%에서 86.5%로 올랐습니다(v6.6).
+            같은 시험 행을 보며 여러 번 수정한 뒤 기존 오류가 해결됐는지 확인한
+            회귀 테스트 결과입니다. 새 데이터에 대한 정확도는 별도로 측정해야
+            합니다.
+          </p>
+        </div>
+      </div>
+      <div className="row">
         <h2 id="section-5" className="lab">
-          <a href="#section-5">평가 설계</a>
+          <a href="#section-5">시약 평가와 독립 검수</a>
           <small>정답이 없는 데이터를 재는 방법</small>
         </h2>
         <div className="con">
+          <p>
+            규칙 설계, 검수, 검증, 문서화는 각각 다른 세션에서 진행했습니다.
+            Claude가 작성한 규칙은 Codex가 독립적으로 검수했습니다. 첫 측정에서
+            잘못 묶인 19건은 모두 연결을 해제해 10건은 별도 제품으로 분리하고
+            근거가 부족한 9건은 미확정으로 남겼습니다.
+          </p>
+          <p>
+            각 속성값의 출처와 채택 근거는 DB에 저장하고, 제품 ID를 합치거나
+            나눈 이력은 별도 파일에 기록합니다.
+          </p>
           <div className="flow">
             <div className="n">
               <b>시험 행 분리</b>규칙을 만들 때 쓴 행을 제외한 69,044행
@@ -194,7 +266,7 @@ export default function Study() {
             </div>
             <div className="a"></div>
             <div className="n hl">
-              <b>블라인드 판정</b>판정자 2명이 서로의 결과와 ID를 보지 않음
+              <b>블라인드 판정</b>LLM 판정자 2명이 서로의 결과와 ID를 보지 않음
             </div>
             <div className="a"></div>
             <div className="n">
@@ -204,8 +276,8 @@ export default function Study() {
           <p className="note">
             정밀도와 재현율은 LLM 판정자 2명의 블라인드 판정이며 사람의 검수를
             거치기 전 잠정치입니다. 포장 단위의 일부 층은 판정이 갈린 비율이
-            허용치를 넘어 결과를 보류했고, 운영 DB에는 아직 반영하지 않았습니다.
-            용량·들이 수 정확도는 295건 중 295건이었습니다.
+            허용치를 넘어 결과를 보류했습니다. 용량·들이 수 정확도는 295건 중
+            295건이었습니다.
           </p>
         </div>
       </div>

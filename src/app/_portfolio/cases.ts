@@ -2,36 +2,37 @@ export const cases = [
   {
     slug: "kolas",
     tags: ["Python", "PostgreSQL"],
-    title: "세모 · 견적 AI 성능 평가",
+    title: "세모 AI 성능 평가",
     description:
-      "평가 대상과 기준일을 다시 설계해 공급사 신뢰도 측정 오류를 교정했습니다.",
+      "세모의 품목 추천, 가격 예측, 공급사 신뢰도 평가 등 AI 기능의 성능을 5개 지표로 검증합니다.",
   },
   {
     slug: "item",
     tags: ["Python", "PostgreSQL", "PubChem"],
-    title: "공공조달 물품 ID 정규화",
+    title: "세모 물품 데이터 정규화",
     description:
-      "50만 행의 물품 목록에서 같은 제품과 다른 포장 단위를 구분했습니다.",
+      "공급사마다 다르게 등록된 같은 제품을 하나의 ID로 묶고, 포장 단위는 별도로 구분합니다.",
   },
   {
     slug: "hmcpt",
     tags: ["Next.js", "TypeScript", "RAG", "Gemini"],
     title: "한문철피티",
-    description: "교통사고 판례 1,483건을 검색하는 과실비율 분석 서비스입니다.",
+    description:
+      "교통사고 상황과 비슷한 판례를 찾아 예상 과실비율과 그 근거를 보여 줍니다.",
   },
   {
     slug: "airport",
     tags: ["PyTorch", "YOLO", "DeepSORT", "OSNet"],
     title: "공항 CCTV 이상행동 분석",
     description:
-      "두 사람이 겹칠 때 발생하는 미탐을 학습 데이터에서부터 추적했습니다.",
+      "공항 심사·대기 구역에서 역방향 이동, 동시 진입, 물건 방치 등 이상행동 8종을 탐지합니다.",
   },
   {
     slug: "gcs",
     tags: ["React", "TypeScript", "Cesium", "Redux"],
     title: "실시간 통합 관제 웹앱",
     description:
-      "레이더와 CCTV를 한 화면에 담고 장시간 실행 시 메모리 누수를 해결했습니다.",
+      "3D 지도에서 CCTV 영상과 레이더 신호, AI가 감지한 이상 상황을 함께 확인할 수 있습니다.",
   },
 ] as const;
 export type CaseSlug = (typeof cases)[number]["slug"];

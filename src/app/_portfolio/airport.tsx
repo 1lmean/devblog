@@ -12,7 +12,7 @@ export default function Study() {
         <h1>공항 CCTV 이상행동 분석</h1>
         <p>
           공항 심사·대기 구역의 CCTV에서 돌진, 역방향 이동, 2인 동시 진입, 물건
-          방치 등 이상행동 8종을 실시간으로 탐지하는 시스템입니다.
+          방치 등 이상행동 8종을 탐지하는 R&amp;D 과제입니다.
         </p>
       </div>
       <p>
@@ -44,9 +44,9 @@ export default function Study() {
               <small>38.8 →</small>81.9%
             </div>
             <div className="c">
-              객체 탐지 mAP
+              객체 탐지 mAP · 자체 검증셋
               <br />
-              자체 검증셋 2,853장
+              클래스 1개 → 2개로 재학습
             </div>
           </div>
           <div className="kpi">
@@ -124,9 +124,9 @@ export default function Study() {
         <div className="con">
           <p>
             미탐 장면의 학습 라벨을 확인하니, 뒤쪽 사람의 머리나 어깨가 일부
-            보이는데도 라벨이 빠져 있었습니다. 모델이 아니라 데이터의
-            문제였으므로 사람과 얼굴을 별도 클래스로 정의하고 미탐 이미지 약
-            400장을 선별해 총 68,346장으로 다시 학습했습니다.
+            보이는데도 라벨이 빠져 있었습니다. 라벨 누락이 원인이라고 보고
+            사람과 얼굴을 별도 클래스로 정의하고 미탐 이미지 약 400장을 선별해
+            총 68,346장으로 다시 학습했습니다.
           </p>
           <div className="chart" style={{ marginTop: "18px" }}>
             <div className="bar">

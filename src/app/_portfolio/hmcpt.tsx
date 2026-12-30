@@ -6,8 +6,8 @@ export default function Study() {
         <div className="tag">개인 프로젝트 · 2026.06 ~ 2026.07 · 운영 중</div>
         <h1>한문철피티</h1>
         <p>
-          교통사고 상황을 입력하면 유사 판례를 검색하고, 그 판례를 근거로
-          과실비율과 판단 근거를 제시하는 웹 서비스입니다.
+          교통사고 상황을 입력하면 유사 판례를 검색하고, 그 판례를 참고해 예상
+          과실비율과 근거를 정리해 주는 웹 서비스입니다.
         </p>
       </div>
       <p>
@@ -46,19 +46,19 @@ export default function Study() {
             </div>
           </div>
           <div className="kpi">
-            <div className="v">69%</div>
+            <div className="v">43.8%</div>
             <div className="c">
-              검색 recall@10
+              검색 recall@3
               <br />
-              판례 인용 관계 기준
+              서비스가 쓰는 상위 3건 기준
             </div>
           </div>
           <div className="kpi">
-            <div className="v">2단계</div>
+            <div className="v">70.3%</div>
             <div className="c">
-              정답 없는 검색의
+              검색 recall@10
               <br />
-              평가 설계
+              인용 관계 128건 기준
             </div>
           </div>
           <div className="kpi">
@@ -285,9 +285,9 @@ export default function Study() {
             </table>
           </div>
           <p className="note">
-            사건명 필터를 적용한 뒤 recall@3은 43.8%로 의미 있는 차이가
-            없었습니다. 대법원 상고심 판결문은 사실관계를 다시 적지 않아 사고
-            설명과의 유사도가 낮게 나오는 것이 원인이며, 이 문제는 해결하지
+            사건명 필터를 적용한 뒤 recall@3은 43.8%로, 적용 전(45.1%)보다
+            오르지 않았습니다. 대법원 상고심 판결문은 사실관계를 다시 적지 않아
+            사고 설명과의 유사도가 낮게 나오는 것이 원인이며, 이 문제는 해결하지
             못했습니다.
           </p>
         </div>

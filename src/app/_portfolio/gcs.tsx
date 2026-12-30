@@ -41,8 +41,8 @@ export default function Study() {
         </h2>
         <div className="con">
           <p>
-            관제 화면은 계속 켜 두는 용도여서 메모리 증가가 곧 장애로
-            이어집니다. 원인을 다음 순서로 좁혔습니다.
+            관제 화면은 계속 켜 두고 쓰기 때문에 메모리가 계속 늘면 안 됩니다.
+            원인을 다음 순서로 좁혔습니다.
           </p>
           <div className="flow">
             <div className="n">
