@@ -151,21 +151,32 @@ export default function Study() {
 
       <div className="row">
         <h2 id="section-3" className="lab">
-          <a href="#section-3">색을 ID에서 뺀 근거</a>
+          <a href="#section-3">색상을 ID에서 제외한 이유</a>
         </h2>
         <div className="con">
-          <div className="dotwrap">
-            <div className="dots" aria-hidden="true">
-              {Array.from({ length: 100 }, (_, i) => (
-                <i key={i} className={i >= 62 ? "off" : ""} />
-              ))}
-            </div>
-            <p style={{ margin: "0" }}>
-              같은 제품·포장의 색 묶음 128개 중 <b>62%</b>는 색이 달라도 가격이
-              같았습니다. 나머지 38%는 가격이 달랐지만, 같은 경우가 더 많아 색은
-              ID가 아니라 옵션으로 두었습니다.
-            </p>
-          </div>
+          <table aria-labelledby="section-3">
+            <thead>
+              <tr>
+                <th scope="col">색상 구분 방식</th>
+                <th scope="col">동일 그룹 내 가격 불일치율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>색상 제외</td>
+                <td>31.7%</td>
+              </tr>
+              <tr>
+                <td>색상 포함</td>
+                <td>30.5%</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style={{ marginTop: "20px" }}>
+            볼펜 표본에서 색상을 제품 ID에 포함해도 같은 그룹 안에서 가격이
+            다른 쌍의 비율은 1.2%p만 줄었습니다. 그래서 색상은 제품 ID에서
+            제외하고 옵션으로 관리했습니다.
+          </p>
         </div>
       </div>
 
