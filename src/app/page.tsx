@@ -16,8 +16,7 @@ export default async function Home() {
       <section>
         <h2>Now</h2>
         <p>
-          CCTV 영상 분석 모델과 실시간 관제 웹앱을 개발했습니다. 지금은 세모에서
-          공공조달 견적 AI의 성능을 검증하고 물품 데이터를 정리합니다.
+          공공조달 견적 서비스 세모에서 견적 데이터를 정규화하고 있습니다.
         </p>
       </section>
       <List />
