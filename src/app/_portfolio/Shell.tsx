@@ -1,6 +1,6 @@
 import { Interactions } from "./Interactions";
 import Link from "next/link";
-import { cases } from "./cases";
+import { getProjectSummaries } from "@/lib/projects";
 import "./portfolio.css";
 import "./reading.css";
 import "./motion.css";
@@ -22,6 +22,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 export function List() {
+  const cases = getProjectSummaries();
   return (
     <section>
       <h2>Projects</h2>

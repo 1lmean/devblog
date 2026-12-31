@@ -1,22 +1,33 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
-const projectsSource = readFileSync("src/lib/projects.ts", "utf8");
-const filterSource = readFileSync("src/components/ProjectsFilter.tsx", "utf8");
+import matter from "gray-matter";
+import { readdirSync } from "node:fs";
 
-assert.match(projectsSource, /title:\s*"HMCPT"/);
-assert.match(projectsSource, /slug:\s*"hmcpt"/);
-assert.match(projectsSource, /url:\s*"https:\/\/hmcpt\.vercel\.app\/"/);
-assert.match(projectsSource, /thumbnail:\s*"\/images\/hmcpt\/01\.png"/);
-assert.match(projectsSource, /tech:\s*\[[\s\S]*"Next\.js"[\s\S]*"TypeScript"[\s\S]*\]/);
-assert.match(projectsSource, /images:\s*\[/);
-for (const name of ["01", "02", "03", "04"]) {
-  const src = `/images/hmcpt/${name}.png`;
-  assert.ok(projectsSource.includes(`src: "${src}"`));
-  assert.ok(existsSync(`public${src}`));
+const projects = readdirSync("content/projects").filter((file) =>
+  file.endsWith(".md"),
+);
+for (const slug of ["kolas", "item", "airport", "hmcpt", "gcs"])
+  assert.ok(projects.includes(slug + ".md"));
+for (const file of projects) {
+  const { data, content } = matter(
+    readFileSync("content/projects/" + file, "utf8"),
+  );
+  assert.ok(
+    data.title && data.description && data.period && content.trim(),
+    file,
+  );
+  const ids = Array.from(content.matchAll(/^## .*?\(#[^)]+\)/gm), (m) =>
+    m[0].split("(#").pop(),
+  );
+  assert.equal(new Set(ids).size, ids.length, file);
+  for (const { src, comment } of data.images ?? [])
+    assert.ok(comment && existsSync("public" + src), src);
 }
-assert.match(projectsSource, /comment:\s*"/);
-
+const { data } = matter(readFileSync("content/projects/hmcpt.md", "utf8"));
+assert.equal(data.images.length, 4);
+assert.ok(data.tags.includes("Next.js") && data.tags.includes("TypeScript"));
+const filterSource = readFileSync("src/components/ProjectsFilter.tsx", "utf8");
 assert.equal(existsSync("src/components/ProjectCard.tsx"), true);
 assert.equal(existsSync("src/app/projects/[slug]/page.tsx"), true);
 

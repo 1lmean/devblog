@@ -1,18 +1,7 @@
 import { PostRow } from "@/components/PostRow";
-import { cases } from "../../_portfolio/cases";
 import { Shell } from "../../_portfolio/Shell";
-import Kolas from "../../_portfolio/kolas";
-import Item from "../../_portfolio/item";
-import Hmcpt from "../../_portfolio/hmcpt";
-import Airport from "../../_portfolio/airport";
-import Gcs from "../../_portfolio/gcs";
-const studies = {
-  kolas: Kolas,
-  item: Item,
-  hmcpt: Hmcpt,
-  airport: Airport,
-  gcs: Gcs,
-};
+import ProjectBody from "../../_portfolio/ProjectBody";
+import { getProjectBySlug, getProjectSummaries } from "@/lib/projects";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,29 +9,23 @@ import { notFound } from "next/navigation";
 
 import { getAllPosts } from "@/lib/posts";
 import { getSiteUrl } from "@/lib/site";
-import { getProjectBySlug, projects } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return Array.from(
-    new Set([...cases, ...projects].map((p) => p.slug)),
-    (slug) => ({ slug }),
-  );
+  return getProjectSummaries().map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug } = await props.params;
   const project = getProjectBySlug(slug);
-  const study = cases.find((c) => c.slug === slug);
-  if (!project && study)
+  if (!project) return { title: "프로젝트를 찾을 수 없음" };
+  if (!project.thumbnail)
     return {
-      title: study.title,
-      description: study.description,
+      title: project.title,
+      description: project.description,
       alternates: { canonical: "/projects/" + slug },
     };
-  if (!project) return { title: "프로젝트를 찾을 수 없음" };
-
   const url = `${getSiteUrl()}/projects/${project.slug}`;
   return {
     title: { absolute: `${project.title} · 프로젝트` },
@@ -63,13 +46,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProjectDetailPage(props: Props) {
   const { slug } = await props.params;
-  const gallery = getProjectBySlug(slug);
-  const study = cases.find((c) => c.slug === slug);
-  if (!study) notFound();
-  const Study = studies[study.slug];
-  const next = cases[cases.indexOf(study) + 1];
-
-  const project = gallery ?? { ...study, images: [] };
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+  const cases = getProjectSummaries();
+  const next = cases[cases.findIndex((c) => c.slug === slug) + 1];
   const posts = await getAllPosts();
   const relatedPosts = posts.filter((post) =>
     post.slug.startsWith(`${project.slug}-`),
@@ -77,7 +57,7 @@ export default async function ProjectDetailPage(props: Props) {
 
   return (
     <Shell>
-      <Study />
+      <ProjectBody project={project} />
       {project.images.length > 0 && (
         <details>
           <summary>서비스 화면 {project.images.length}장</summary>

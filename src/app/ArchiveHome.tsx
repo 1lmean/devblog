@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BlogFrame } from "./BlogFrame";
 import { formatDotDate } from "@/lib/format-date";
 import { getAllPosts } from "@/lib/posts";
-import { projects } from "@/lib/projects";
+import { getProjectBySlug } from "@/lib/projects";
 import styles from "./home.module.css";
 
 export default async function Home() {
@@ -13,7 +13,7 @@ export default async function Home() {
   for (const { category } of posts) {
     if (category) counts.set(category, (counts.get(category) ?? 0) + 1);
   }
-  const project = projects[0];
+  const project = getProjectBySlug("hmcpt");
 
   return (
     <BlogFrame>

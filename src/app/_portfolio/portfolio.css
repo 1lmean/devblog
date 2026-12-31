@@ -135,7 +135,7 @@ body:has(.portfolio) > :is(header, footer) {
   figcaption,
   .lane,
   .meta,
-  .c,
+  .kpis li,
   .bar,
   .flow,
   table,
@@ -145,7 +145,7 @@ body:has(.portfolio) > :is(header, footer) {
     line-height: 22px;
   }
   .lab small,
-  .meta span,
+  .meta strong,
   .bar small {
     display: block;
     color: var(--mute);
@@ -170,7 +170,7 @@ body:has(.portfolio) > :is(header, footer) {
     padding: 14px 0;
     font-size: 15px;
   }
-  .meta > div {
+  .meta li {
     display: grid;
     grid-template-columns: 62px 1fr;
     margin-bottom: 10px;
@@ -181,27 +181,34 @@ body:has(.portfolio) > :is(header, footer) {
     gap: 16px;
     padding: 16px 0;
   }
-  .v {
+  .kpis ul { display: contents; }
+  .meta li, .flow li, .kpis li { list-style: none; }
+  .meta strong { font-weight: inherit; }
+  .flow mark { background: none; color: inherit; }
+  .kpis strong {
+    display: block;
+    color: #373632;
+    line-height: 26.4px;
     font-size: 20px;
     font-weight: 550;
   }
-  .v small {
+  .kpis small {
     margin-right: 6px;
     font-size: 13px;
   }
-  .flow .n,
+  .flow li,
   .bundle {
     background: #fafafa;
     border-radius: 9px;
     padding: 12px 16px;
     margin: 9px 0;
   }
-  .flow .hl,
+  .flow li:has(mark),
   .bundle span {
     background: white;
     box-shadow: var(--edge);
   }
-  .flow b {
+  .flow strong {
     display: inline-block;
     min-width: 130px;
     margin-right: 10px;
@@ -227,7 +234,7 @@ body:has(.portfolio) > :is(header, footer) {
     margin-block: 20px 10px;
     font-weight: 550;
   }
-  .con li {
+  .pj > ul li {
     margin: 12px 0;
     list-style: disc inside;
   }
@@ -493,7 +500,7 @@ body:has(.portfolio) > :is(header, footer) {
       box-shadow: none;
       border-block: 1px solid var(--line);
     }
-    .flow b {
+    .flow strong {
       display: block;
     }
     .row {
@@ -548,3 +555,5 @@ body:has(.portfolio) > :is(header, footer) {
 .portfolio .bar:has(u[data-t]) {
   margin-top: 32px;
 }
+
+.portfolio #airport .scroll th:first-child { width: 184px; }

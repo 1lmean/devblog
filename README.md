@@ -76,3 +76,16 @@ pnpm dev
 ```
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+## 프로젝트 원고 편집
+
+`content/projects/<slug>.md` 하나가 프로젝트 한 편입니다. 파일 이름이 주소가 되므로 기존 링크를 유지하려면 이름을 바꾸지 마세요.
+
+- 파일 위쪽의 `title`, `description`, `tags`, `order`로 홈과 목록, 필터, 다음 프로젝트 순서를 관리합니다. 숫자가 작을수록 먼저 표시됩니다.
+- `period`는 상세 제목 아래의 소속과 기간입니다. 상세 제목만 다르게 쓸 때는 `heading`을 추가합니다.
+- 한문철피티처럼 갤러리가 있으면 `images`에 `src`와 `comment`를 적습니다.
+- 본문은 마크다운 문단과 표를 사용합니다. 기존 목차 링크는 `## [제목](#section-1)`에서 괄호 안의 값을 유지하세요. 부연 설명은 `>`로 시작합니다.
+- 접기 영역과 수치, 흐름도는 기존 HTML 구역 안의 목록을 편집합니다. 목록 앞뒤에 빈 줄을 유지하세요.
+- `<div data-project="demo"></div>`는 기존 프로젝트별 인터랙션, `<div data-project="curves"></div>`는 공항 학습 곡선입니다. 새 글에는 생략할 수 있습니다.
+- 막대그래프의 `data-bar`는 막대 길이, `data-value`는 표시값입니다. 수치를 바꿀 때 두 값을 함께 확인합니다.
+
+검사는 `pnpm test:projects`와 `pnpm build`로 실행합니다.

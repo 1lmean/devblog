@@ -9,20 +9,24 @@ import {
   shouldShowTaxonomyFilters,
 } from "@/lib/post-search";
 import { formatDotDate } from "@/lib/format-date";
-import { cases } from "./cases";
+import type { ProjectSummary } from "@/lib/projects";
 
-type Props = { posts?: SearchablePostMeta[] };
+type Props = { posts?: SearchablePostMeta[]; projects?: ProjectSummary[] };
 export function Directory(props: Props) {
   const params = useSearchParams();
   return <Listing {...props} query={params.toString()} />;
 }
 
-export function Listing({ posts, query = "" }: Props & { query?: string }) {
+export function Listing({
+  posts,
+  projects = [],
+  query = "",
+}: Props & { query?: string }) {
   const params = new URLSearchParams(query);
   const search = posts ? (params.get("q") ?? "") : "";
 
   const tags = params.getAll("tag");
-  const entries = posts ?? cases;
+  const entries = posts ?? projects;
   const options = Array.from(new Set(entries.flatMap((p) => [...p.tags]))).sort(
     (a, b) => a.localeCompare(b, "ko"),
   );
@@ -92,15 +96,21 @@ export function Listing({ posts, query = "" }: Props & { query?: string }) {
             }}
           />
           {search ? (
-            <button type="button" className="clearSearch" aria-label="검색어 지우기"
+            <button
+              type="button"
+              className="clearSearch"
+              aria-label="검색어 지우기"
               onClick={() => {
                 params.delete("q");
                 replaceFilters();
                 document.getElementById("post-search")?.focus();
-              }}>
+              }}
+            >
               <X size={15} strokeWidth={1.6} aria-hidden="true" />
             </button>
-          ) : <kbd aria-hidden="true">/</kbd>}
+          ) : (
+            <kbd aria-hidden="true">/</kbd>
+          )}
         </div>
       )}
       {shouldShowTaxonomyFilters(search) && (

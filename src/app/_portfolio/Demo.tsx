@@ -1,6 +1,9 @@
 "use client";
 import { useState, useLayoutEffect, useRef } from "react";
-import type { CaseSlug } from "./cases";
+type CaseSlug = keyof typeof specs;
+export function ProjectDemo({ slug }: { slug: string }) {
+  return Object.hasOwn(specs, slug) ? <Demo slug={slug as CaseSlug} /> : null;
+}
 export function Email() {
   const [label, set] = useState("이메일 복사");
   const email = "seonmin0215@icloud.com";

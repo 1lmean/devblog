@@ -1,3 +1,4 @@
+import { getProjectSummaries } from "@/lib/projects";
 import { Suspense } from "react";
 import { Shell } from "../_portfolio/Shell";
 import { Directory, Listing } from "../_portfolio/Directory";
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
 };
 
 export default function Projects() {
+  const projects = getProjectSummaries();
   return (
     <Shell>
-      <Suspense fallback={<Listing />}>
-        <Directory />
+      <Suspense fallback={<Listing projects={projects} />}>
+        <Directory projects={projects} />
       </Suspense>
     </Shell>
   );
